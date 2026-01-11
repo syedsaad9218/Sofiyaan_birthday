@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sofiyaan!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f472b6;
+            --secondary: #fbbf24;
+            --accent: #8b5cf6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #fff, #fbbf24, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .btn-celebrate {
+            background: linear-gradient(45deg, #fbbf24, #f472b6);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-celebrate:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.6);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .glass-card {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="p-4">
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Content Container -->
+    <div class="max-w-2xl w-full z-10">
+        <div class="glass-card rounded-[2rem] p-8 md:p-12 text-center relative overflow-hidden">
+            <!-- Decorative Elements -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-yellow-400 opacity-20 blur-3xl rounded-full"></div>
+            <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-purple-400 opacity-20 blur-3xl rounded-full"></div>
+
+            <!-- Header Section -->
+            <div class="mb-6 floating">
+                <span class="text-6xl md:text-8xl">🎂</span>
+            </div>
+
+            <h1 class="text-4xl md:text-7xl font-extrabold mb-4 tracking-tight leading-tight">
+                <span class="block text-white opacity-90 text-2xl md:text-3xl mb-2 font-medium">Happy Birthday</span>
+                <span class="text-gradient">Sofiyaan!</span>
+            </h1>
+
+            <div class="h-1 w-24 bg-gradient-to-r from-yellow-400 to-pink-500 mx-auto mb-8 rounded-full"></div>
+
+            <!-- Sweet Message -->
+            <div class="space-y-4 mb-10">
+                <p class="text-white text-lg md:text-2xl leading-relaxed font-light italic opacity-95 handwritten">
+                    "To a truly incredible person who brings so much light into the world. May this year be your most adventurous, successful, and joyful one yet!"
+                </p>
+                <p class="text-blue-100 text-sm md:text-base leading-relaxed max-w-md mx-auto opacity-80">
+                    Sofiyaan, your energy is infectious and your kindness is a gift to everyone who knows you. Today is all about celebrating you.
+                </p>
+            </div>
+
+            <!-- Interaction -->
+            <div class="relative group">
+                <button onclick="startCelebration()" class="btn-celebrate text-white font-bold py-4 px-10 rounded-full text-xl shadow-xl flex items-center justify-center mx-auto space-x-2">
+                    <span>Press for Magic</span>
+                    <span class="text-2xl">✨</span>
+                </button>
+                <p class="mt-4 text-white/50 text-xs uppercase tracking-widest">Tap to start the party</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationFrame;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 8 + 4;
+                this.speedX = Math.random() * 3 - 1.5;
+                this.speedY = Math.random() * 3 + 2;
+                this.color = `hsl(${Math.random() * 360}, 70%, 60%)`;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 10 - 5;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 150; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            animationFrame = requestAnimationFrame(animate);
+        }
+
+        function startCelebration() {
+            if (particles.length === 0) {
+                initParticles();
+                animate();
+            } else {
+                // Add extra burst
+                for (let i = 0; i < 50; i++) {
+                    const p = new Particle();
+                    p.y = Math.random() * canvas.height;
+                    particles.push(p);
+                }
+            }
+            
+            // Subtle haptic feedback feel
+            const card = document.querySelector('.glass-card');
+            card.style.transform = 'scale(1.02)';
+            setTimeout(() => card.style.transform = 'scale(1)', 100);
+        }
+
+        // Auto-start a gentle version
+        window.onload = () => {
+            initParticles();
+            // Start with fewer particles for background effect
+            particles = particles.slice(0, 40);
+            animate();
+        };
+    </script>
+</body>
+</html>
